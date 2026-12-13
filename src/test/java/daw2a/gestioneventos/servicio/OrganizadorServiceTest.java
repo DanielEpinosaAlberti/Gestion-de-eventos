@@ -1,8 +1,8 @@
 package daw2a.gestioneventos.servicio;
 
-import daw2a.gestioneventos.dominio.Organizador;
+import daw2a.gestioneventos.dto.OrganizadorResponseDTO;
 import daw2a.gestioneventos.repo.OrganizadorRepo;
-import daw2a.gestioneventos.servicio.OrganizadorServicio;
+import daw2a.gestioneventos.dominio.Organizador;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -30,8 +30,9 @@ class OrganizadorServiceTest {
         Organizador o = Organizador.builder().id(1L).nombre("ACME").build();
         when(organizadorRepo.findById(1L)).thenReturn(Optional.of(o));
 
-        Organizador found = organizadorServicio.obtenerPorId(1L);
+        OrganizadorResponseDTO found = organizadorServicio.obtenerPorId(1L);
         assertThat(found).isNotNull();
         assertThat(found.getId()).isEqualTo(1L);
+        assertThat(found.getNombre()).isEqualTo("ACME");
     }
 }

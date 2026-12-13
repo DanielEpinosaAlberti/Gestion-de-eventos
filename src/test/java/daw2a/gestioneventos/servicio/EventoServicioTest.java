@@ -8,6 +8,7 @@ import daw2a.gestioneventos.exception.EventoDuplicadoException;
 import daw2a.gestioneventos.exception.EventoNoEncontradoException;
 import daw2a.gestioneventos.repo.EventoRepo;
 import daw2a.gestioneventos.repo.OrganizadorRepo;
+import daw2a.gestioneventos.repo.ParticipanteRepo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -32,6 +33,9 @@ class EventoServicioTest {
 
     @Mock
     private OrganizadorRepo organizadorRepo;
+
+    @Mock
+    private ParticipanteRepo participanteRepo;
 
     @InjectMocks
     private EventoServicio eventoServicio;
