@@ -1,10 +1,16 @@
 package daw2a.gestioneventos.web;
 
-import daw2a.gestioneventos.dominio.Participante;
+import daw2a.gestioneventos.dto.ParticipanteRequestDTO;
+import daw2a.gestioneventos.dto.ParticipanteResponseDTO;
 import daw2a.gestioneventos.servicio.ParticipanteServicio;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -19,16 +25,13 @@ public class ParticipanteControlador {
     }
 
     @GetMapping
-    public ResponseEntity<List<Participante>> listar() {
-        // TODO: implementar lógica real de listado de participantes
-        List<Participante> participantes = participanteServicio.listarParticipantes();
-        return ResponseEntity.ok(participantes);
+    public ResponseEntity<List<ParticipanteResponseDTO>> listar() {
+        return ResponseEntity.ok(participanteServicio.listarParticipantes());
     }
 
     @PostMapping
-    public ResponseEntity<Participante> crear(@RequestBody Participante participante) {
-        // TODO: implementar lógica real de creación (validaciones, etc.)
-        Participante creado = participanteServicio.crearParticipante(participante);
+    public ResponseEntity<ParticipanteResponseDTO> crear(@Valid @RequestBody ParticipanteRequestDTO dto) {
+        ParticipanteResponseDTO creado = participanteServicio.crearParticipante(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 }

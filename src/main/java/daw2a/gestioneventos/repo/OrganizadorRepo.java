@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface OrganizadorRepo extends JpaRepository<Organizador,Long> {
     List<Organizador> findByNombreContainingIgnoreCase(String nombre);
+    boolean existsByNombre(String nombre);
 }
