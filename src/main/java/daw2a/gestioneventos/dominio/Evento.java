@@ -15,7 +15,8 @@ import java.util.List;
 @Entity
 public class Evento {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "evento_seq_gen")
+    @SequenceGenerator(name = "evento_seq_gen", sequenceName = "evento_seq", allocationSize = 1)
     @Column(nullable = false)
     private Long id;
     @Column(nullable = false,unique = true)

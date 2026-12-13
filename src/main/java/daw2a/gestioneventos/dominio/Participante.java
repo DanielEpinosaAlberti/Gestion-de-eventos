@@ -14,8 +14,8 @@ import lombok.*;
 public class Participante {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @SequenceGenerator(name = "sequence_participante", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sequence_participante")
+    @SequenceGenerator(name = "sequence_participante", sequenceName = "sequence_participante", allocationSize = 1)
     private Long id;
 
     @Column(nullable = false)

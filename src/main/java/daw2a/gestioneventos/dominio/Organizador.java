@@ -11,7 +11,8 @@ import java.util.List;
 @Entity
 public class Organizador {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "organizador_seq_gen")
+    @SequenceGenerator(name = "organizador_seq_gen", sequenceName = "organizador_seq", allocationSize = 1)
     private Long id;
 
     @Column(unique = true, nullable = false)
